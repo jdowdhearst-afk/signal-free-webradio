@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "signal-free-webradio",
+  "compatibility_date": "2025-09-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "web-radio-app"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
