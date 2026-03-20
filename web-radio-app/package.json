@@ -1,0 +1,11 @@
+{
+  "name": "signal-free-radio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static web radio and music streaming app ready for Cloudflare Pages",
+  "scripts": {
+    "serve": "python3 serve.py",
+    "deploy:cloudflare": "wrangler pages deploy .",
+    "deploy:preview": "wrangler pages deploy . --branch preview"
+  }
+}

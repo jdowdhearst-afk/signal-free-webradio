@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal Free Radio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Web Radio & Music Streaming</p>
+          <h1>Signal Free Radio</h1>
+          <p class="hero__lede">
+            A browser-based streaming app for discovering live stations, saving
+            favorites, and dropping in any stream URL you want to play.
+          </p>
+          <div class="hero__actions">
+            <button class="primary-button" id="play-featured">Play Featured Station</button>
+            <button class="ghost-button" id="show-favorites">View Favorites</button>
+          </div>
+        </div>
+        <section class="now-playing" aria-live="polite">
+          <div class="now-playing__badge">On Air</div>
+          <div class="now-playing__art" id="station-art">SF</div>
+          <div class="now-playing__meta">
+            <p class="now-playing__label">Current Station</p>
+            <h2 id="current-title">Choose a station</h2>
+            <p id="current-subtitle">Search the catalog or add your own stream.</p>
+          </div>
+          <div class="player-controls">
+            <button class="icon-button" id="toggle-play" aria-label="Play or pause stream">Play</button>
+            <label class="volume-control" for="volume">
+              Volume
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" />
+            </label>
+          </div>
+          <audio id="audio-player" preload="none"></audio>
+          <p class="status-text" id="player-status">Ready to tune in.</p>
+        </section>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel discover-panel">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Discover</p>
+              <h2>Station Library</h2>
+            </div>
+            <button class="ghost-button" id="refresh-stations">Refresh</button>
+          </div>
+
+          <form class="search-bar" id="search-form">
+            <label class="field">
+              <span>Keyword</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search station name, genre, country, or language"
+              />
+            </label>
+            <label class="field">
+              <span>Region</span>
+              <select id="country-filter">
+                <option value="">All regions</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Genre</span>
+              <select id="tag-filter">
+                <option value="">All genres</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Search</button>
+          </form>
+
+          <div class="catalog-toolbar">
+            <p id="results-summary">Loading stations...</p>
+            <button class="ghost-button" id="favorites-filter">Favorites Only</button>
+          </div>
+
+          <div class="station-grid" id="station-grid"></div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel sidebar-panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Custom Streams</p>
+                <h2>Add Your Own</h2>
+              </div>
+            </div>
+            <form id="custom-stream-form" class="custom-stream-form">
+              <label class="field">
+                <span>Station Name</span>
+                <input id="custom-name" type="text" placeholder="Night Drive FM" required />
+              </label>
+              <label class="field">
+                <span>Stream URL</span>
+                <input
+                  id="custom-url"
+                  type="url"
+                  placeholder="https://example.com/live-stream.mp3"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span>Genre</span>
+                <input id="custom-tag" type="text" placeholder="Synthwave, ambient, jazz" />
+              </label>
+              <button class="primary-button" type="submit">Save Custom Station</button>
+            </form>
+            <p class="panel-note">
+              Use direct audio stream URLs for your own stations, artist radio,
+              or self-hosted playlists.
+            </p>
+          </section>
+
+          <section class="panel sidebar-panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Quick Picks</p>
+                <h2>Moods</h2>
+              </div>
+            </div>
+            <div class="mood-grid">
+              <button class="mood-pill" data-tag="jazz">Late Night Jazz</button>
+              <button class="mood-pill" data-tag="dance">Studio Energy</button>
+              <button class="mood-pill" data-tag="classical">Deep Focus</button>
+              <button class="mood-pill" data-tag="rock">Road Trip</button>
+              <button class="mood-pill" data-tag="ambient">Ambient Flow</button>
+              <button class="mood-pill" data-tag="news">Live News</button>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <template id="station-card-template">
+      <article class="station-card">
+        <div class="station-card__top">
+          <div class="station-card__art"></div>
+          <button class="favorite-button" type="button" aria-label="Toggle favorite">Save</button>
+        </div>
+        <div class="station-card__body">
+          <p class="station-card__meta"></p>
+          <h3></h3>
+          <p class="station-card__tags"></p>
+        </div>
+        <div class="station-card__actions">
+          <button class="primary-button station-play" type="button">Play</button>
+          <a class="ghost-button station-site" target="_blank" rel="noreferrer">Visit</a>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
